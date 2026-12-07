@@ -292,6 +292,8 @@ button.nextbtn:hover:not(:disabled) { background: var(--accent); filter: brightn
 #nextBox #nextHead2 #hfpBadge.on #hfpL1 { color: #2da44e; font-weight: 600; }
 #nextBox #nextHead2 #hfpNextStop { color: var(--ink); font-weight: 600; max-width: 9.5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* v1.82.9-web: "→ pysäkki" */
 #nextBox #nextHead2 #hfpNextStop:empty { display: none; }
+#nextBox #nextHead2 #hfpDl { display: flex; align-items: center; align-self: stretch; font-size: .68rem; font-weight: 600; margin-left: 4px; color: var(--ink); white-space: nowrap; } /* v1.84.0-web: poikkeama aikataulusta (HFP dl), sama kirjainkoko kuin tila-/pysäkkirivillä */
+#nextBox #nextHead2 #hfpDl:empty { display: none; }
 #nextBox #nextHead2 a.carlk:hover, #nextBox #nextHead2 a.carlk:focus-visible { border-color: var(--accent); }
 #nextBox #nextHead2 a.carlk:not([href]) { cursor: default; border-color: transparent; background: none; padding: 0; }
 /* v1.71.91-web: väliaikapysäkit-painike auton numeron oikealla puolella; pysäkit näkyvät reitin alla, kun painike on painettu */
@@ -305,10 +307,10 @@ button.nextbtn:hover:not(:disabled) { background: var(--accent); filter: brightn
 #nextBox .ar { display: inline; }
 #nextBox:not(.showstops) .nstops { display: none; }
 @media (max-width: 480px) { #nextBox #nextHead2 { flex-wrap: wrap; gap: 4px 10px; font-size: .9rem; align-items: center; } #nextBox #nextR #btnNextStops { padding: 3px 6px; } }
-@media (max-width: 480px) { #nextBox #nextHead2 > span { white-space: nowrap; } #nextBox #nextHead2 a.carlk { padding: 2px 7px; } #nextBox #nextHead2 #hfpBadge { margin-left: 4px; } } /* v1.81.2-web: Kiertonro, Auton nro ja HFP-tila samalle riville */
-@media (max-width: 420px) { #nextBox #nextHead2 { font-size: .8rem; gap: 4px 8px; } #nextBox #nextHead2 #hfpBadge { font-size: .64rem; } }
-@media (max-width: 380px) { #nextOverlay { padding: 6px; } #nextBox { padding: 12px 10px; } #nextBox #nextHead2 { font-size: .78rem; gap: 4px 6px; } #nextBox #nextHead2 a.carlk { padding: 1px 5px; } #nextBox #nextHead2 #hfpBadge { font-size: .62rem; margin-left: 3px; } }
-@media (max-width: 340px) { #nextBox #nextHead2 { font-size: .72rem; } #nextBox #nextHead2 #hfpBadge { font-size: .58rem; } }
+@media (max-width: 480px) { #nextBox #nextHead2 > span { white-space: nowrap; } #nextBox #nextHead2 a.carlk { padding: 2px 7px; } #nextBox #nextHead2 #hfpBadge { margin-left: 4px; } #nextBox #nextHead2 #hfpDl { margin-left: 2px; } } /* v1.81.2-web: Kiertonro, Auton nro ja HFP-tila samalle riville */
+@media (max-width: 420px) { #nextBox #nextHead2 { font-size: .8rem; gap: 4px 8px; } #nextBox #nextHead2 #hfpBadge, #nextBox #nextHead2 #hfpDl { font-size: .64rem; } }
+@media (max-width: 380px) { #nextOverlay { padding: 6px; } #nextBox { padding: 12px 10px; } #nextBox #nextHead2 { font-size: .78rem; gap: 4px 6px; } #nextBox #nextHead2 a.carlk { padding: 1px 5px; } #nextBox #nextHead2 #hfpBadge { font-size: .62rem; margin-left: 3px; } #nextBox #nextHead2 #hfpDl { font-size: .62rem; margin-left: 2px; } }
+@media (max-width: 340px) { #nextBox #nextHead2 { font-size: .72rem; } #nextBox #nextHead2 #hfpBadge, #nextBox #nextHead2 #hfpDl { font-size: .58rem; } }
 #nextBox #nextBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 /* v1.71.89-web: kun ikkuna on auki, sivun "vedä alas päivittääksesi" (pull-to-refresh) ja vierityksen ketjutus estetään, ettei alaspäin vetäminen lataa sivua uudelleen ja sulje ikkunaa */
 html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body, html:has(#infoOverlay:not([hidden])), html:has(#infoOverlay:not([hidden])) body { overscroll-behavior: none; }
@@ -466,7 +468,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.83.9-web';
+var APP_VERSION = '1.84.0-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -3468,7 +3470,7 @@ var I18N = {
     tbPrint: 'Tulosta / Tallenna PDF',
     tbHint: 'Valitse tulostimeksi &quot;Tallenna PDF:nä&quot;, paperikoko A4, marginaalit: ei mitään, poista otsikot ja alatunnisteet, mittakaava 100&nbsp;%.',
     flagFi: 'Suomi', flagEn: 'English',
-    btnNext: 'Seuraavat vuorot', kmAddTitle: 'Lisää linjoja', kmPos: 'Sijainti', kmAdded: 'Lisätyt linjat', kmLinePick: 'Linja', kmHallTitle: 'Halliajo varikolle', kmDirHint: 'Napauta reittiä lisätäksesi sen. ⇄ vaihtaa suunnan. Valinta päättyy halliajoon tai OK-painikkeeseen.', kmHall: 'Halliajo', kmXfer: 'Siirtoajo', kmOk: 'OK', plusMore: 'Lisätoiminnot', plusFares: 'HSL-kertalippujen hinnat', plusKkn: 'Kirkkonummen matkakeskus: lähdöt/aikataulut', fareTitle: 'HSL-kertalippujen hinnat', fareAdult: 'Aikuinen', fareChild: 'Lapsi 7–17', fareAdultChild: 'Aikuinen ja lapsi (alle 18 v)', fareContactlessAll: 'Lähimaksu', farePens: 'Eläkeläinen / liikkumisrajoite', fareZones: 'Vyöhykkeet', fareValid: 'Voimassa (min)', fareValidMach: 'Automaatilta ostohetkestä (min)', fareApp: 'Sovellus, kortti\nQR-lippu, automaatti', fareContactless: 'Lähimaksu', fareKela: 'HSL-kortti (Kela)', fareMin: ' min', fareNoValid: 'ei vahvistettu', fareNote1: 'Hinnat voimassa 1.1.2026 alkaen. Lähde: HSL.', fareNote3: 'Lähimaksun hintakatto 2.11.2026 alkaen: vain aikuisten lähimaksulla ostetut kertaliput, enintään vastaavan vyöhykkeen päivälipun hinta (2 vyöhykettä 10,60 €, 3 vyöhykettä 12,80 €, 4 vyöhykettä 13,80 €, 5 vyöhykettä 17,20 €) 24 tunnissa.', fareNote4: 'Eläkeläisen (Kela) ja liikkumisrajoitteisen alennus koskee HSL-korttia, kun kotikunta on HSL-alueella tai sen naapurikunnassa.', kknTitle: 'Kirkkonummen matkakeskus', kknTitleLine: 'Kirkkonummen matkakeskus / Päätepysäkki', kknNoData: 'Lähtöaikoja ei ole vielä lisätty sovellukseen.', kknWd: 'Arki', kknSa: 'La', kknSu: 'Su', kknPlat: 'Laituri', kknByPlat: 'Laiturin mukaan', kknByLine: 'Linjan mukaan', kknLine: 'Linja', kknXCap: 'Linja ei pysähdy Kirkkonummen matkakeskuksessa.', kknDest: 'Määränpää', kknNextDay: '+1 pv', kknNone: 'Ei lähtöjä tälle päivälle.', kknNote: 'Lähde: HSL:n avoin aikatauladata (', kknNote2: '). Arki = ma–pe (ma–to / pe -merkityt lähdöt ajavat vain kyseisinä päivinä). Pyhäpäivinä ja joulun aikaan aikataulu poikkeaa; häiriöt tarkista HSL:n reittioppaasta.', nextTitle: 'Seuraavat vuorot', nextOk: 'Sulje', nextCar: 'Auton nro', nextCirc: 'Kiertonro', nextTravel: 'Matkustus', nextTrain: 'Koulutus', hfpNext: 'Seuraava pysäkki', hfpOn: 'Linjalla', hfpOff: 'Ei HFP-signaalia', hfpErr: 'HFP: ei yhteyttä', hfpNoTitle: 'Auto ei näy bussitutkassa', hfpNoMsg: 'Auton {c} sijaintia ei löydy bussitutkasta: auto ei ole linjalla tai sen paikannus ei toimi.', hfpTitle: 'Kokeilu: HSL:n avoin HFP-paikannussyöte. Linjalla = auto lähettää sijaintia kirjautuneena linja-ajolle (näkyy bussitutkassa). Ei signaalia = ei sanomia (ei linjalla, ei kirjautunut tai ei dataa).', nextTest: 'Testitila: mennyt päivä {d} siirretty alkamaan nyt (kellonajat eivät ole työvuorolistan mukaiset).', nextBreak: 'Tauko', nextTime: 'Lähtöaika', nextWorkStart: 'Työ alkaa', nextWorkEnd: 'Työ loppuu', nextStops: 'Väliaikapysäkit',
+    btnNext: 'Seuraavat vuorot', kmAddTitle: 'Lisää linjoja', kmPos: 'Sijainti', kmAdded: 'Lisätyt linjat', kmLinePick: 'Linja', kmHallTitle: 'Halliajo varikolle', kmDirHint: 'Napauta reittiä lisätäksesi sen. ⇄ vaihtaa suunnan. Valinta päättyy halliajoon tai OK-painikkeeseen.', kmHall: 'Halliajo', kmXfer: 'Siirtoajo', kmOk: 'OK', plusMore: 'Lisätoiminnot', plusFares: 'HSL-kertalippujen hinnat', plusKkn: 'Kirkkonummen matkakeskus: lähdöt/aikataulut', fareTitle: 'HSL-kertalippujen hinnat', fareAdult: 'Aikuinen', fareChild: 'Lapsi 7–17', fareAdultChild: 'Aikuinen ja lapsi (alle 18 v)', fareContactlessAll: 'Lähimaksu', farePens: 'Eläkeläinen / liikkumisrajoite', fareZones: 'Vyöhykkeet', fareValid: 'Voimassa (min)', fareValidMach: 'Automaatilta ostohetkestä (min)', fareApp: 'Sovellus, kortti\nQR-lippu, automaatti', fareContactless: 'Lähimaksu', fareKela: 'HSL-kortti (Kela)', fareMin: ' min', fareNoValid: 'ei vahvistettu', fareNote1: 'Hinnat voimassa 1.1.2026 alkaen. Lähde: HSL.', fareNote3: 'Lähimaksun hintakatto 2.11.2026 alkaen: vain aikuisten lähimaksulla ostetut kertaliput, enintään vastaavan vyöhykkeen päivälipun hinta (2 vyöhykettä 10,60 €, 3 vyöhykettä 12,80 €, 4 vyöhykettä 13,80 €, 5 vyöhykettä 17,20 €) 24 tunnissa.', fareNote4: 'Eläkeläisen (Kela) ja liikkumisrajoitteisen alennus koskee HSL-korttia, kun kotikunta on HSL-alueella tai sen naapurikunnassa.', kknTitle: 'Kirkkonummen matkakeskus', kknTitleLine: 'Kirkkonummen matkakeskus / Päätepysäkki', kknNoData: 'Lähtöaikoja ei ole vielä lisätty sovellukseen.', kknWd: 'Arki', kknSa: 'La', kknSu: 'Su', kknPlat: 'Laituri', kknByPlat: 'Laiturin mukaan', kknByLine: 'Linjan mukaan', kknLine: 'Linja', kknXCap: 'Linja ei pysähdy Kirkkonummen matkakeskuksessa.', kknDest: 'Määränpää', kknNextDay: '+1 pv', kknNone: 'Ei lähtöjä tälle päivälle.', kknNote: 'Lähde: HSL:n avoin aikatauladata (', kknNote2: '). Arki = ma–pe (ma–to / pe -merkityt lähdöt ajavat vain kyseisinä päivinä). Pyhäpäivinä ja joulun aikaan aikataulu poikkeaa; häiriöt tarkista HSL:n reittioppaasta.', nextTitle: 'Seuraavat vuorot', nextOk: 'Sulje', nextCar: 'Auton nro', nextCirc: 'Kiertonro', nextTravel: 'Matkustus', nextTrain: 'Koulutus', hfpNext: 'Seuraava pysäkki', hfpDl: 'Poikkeama aikataulusta (min): + edellä, - myöhässä', hfpOn: 'Linjalla', hfpOff: 'Ei HFP-signaalia', hfpErr: 'HFP: ei yhteyttä', hfpNoTitle: 'Auto ei näy bussitutkassa', hfpNoMsg: 'Auton {c} sijaintia ei löydy bussitutkasta: auto ei ole linjalla tai sen paikannus ei toimi.', hfpTitle: 'Kokeilu: HSL:n avoin HFP-paikannussyöte. Linjalla = auto lähettää sijaintia kirjautuneena linja-ajolle (näkyy bussitutkassa). Ei signaalia = ei sanomia (ei linjalla, ei kirjautunut tai ei dataa).', nextTest: 'Testitila: mennyt päivä {d} siirretty alkamaan nyt (kellonajat eivät ole työvuorolistan mukaiset).', nextBreak: 'Tauko', nextTime: 'Lähtöaika', nextWorkStart: 'Työ alkaa', nextWorkEnd: 'Työ loppuu', nextStops: 'Väliaikapysäkit',
     nextLine: 'Linjan numero', nextRoute: 'Reitti', nextUnknown: 'ei tiedossa', nextType: 'Tapahtuma',
     infoTitle: 'Lue minut', infoLoading: 'Ladataan…', infoFail: 'Tiedoston lataus epäonnistui. Avaa se suoraan osoitteesta: ',
     nextAllDone: 'Kaikki listan tapahtumat on ajettu. Hae tiedot uudelleen IVU:sta.',
@@ -3562,7 +3564,7 @@ var I18N = {
     tbPrint: 'Print / Save PDF',
     tbHint: 'Choose &quot;Save as PDF&quot; as the printer, paper size A4, margins: none, turn off headers and footers, scale 100&nbsp;%.',
     flagFi: 'Suomi', flagEn: 'English',
-    btnNext: 'Next shifts', kmAddTitle: 'Add lines', kmPos: 'Position', kmAdded: 'Added lines', kmLinePick: 'Line', kmHallTitle: 'Deadhead to depot', kmDirHint: 'Tap the route to add it. ⇄ switches direction. Choosing ends with a deadhead or the OK button.', kmHall: 'Deadhead', kmXfer: 'Transfer', kmOk: 'OK', plusMore: 'More', plusFares: 'HSL single ticket prices', plusKkn: 'Kirkkonummi travel centre: departures/timetables', fareTitle: 'HSL single ticket prices', fareAdult: 'Adult', fareChild: 'Child 7–17', fareAdultChild: 'Adult and child (under 18)', fareContactlessAll: 'Contactless', farePens: 'Pensioner / mobility-impaired', fareZones: 'Zones', fareValid: 'Valid (min)', fareValidMach: 'From machine, from purchase (min)', fareApp: 'App, card\nQR ticket, machine', fareContactless: 'Contactless', fareKela: 'HSL card (Kela)', fareMin: ' min', fareNoValid: 'not confirmed', fareNote1: 'Prices valid from 1 January 2026. Source: HSL.', fareNote3: 'Contactless price cap from 2 November 2026: adult single tickets bought by contactless payment only, at most the price of the matching day ticket (2 zones EUR 10.60, 3 zones EUR 12.80, 4 zones EUR 13.80, 5 zones EUR 17.20) within 24 hours.', fareNote4: 'The pensioner (Kela) and mobility-impaired discount applies to the HSL card when the home municipality is in the HSL area or a neighbouring municipality.', kknTitle: 'Kirkkonummi travel centre', kknTitleLine: 'Kirkkonummi travel centre / Terminus', kknNoData: 'Departure times have not been added to the app yet.', kknWd: 'Weekdays', kknSa: 'Sat', kknSu: 'Sun', kknPlat: 'Platform', kknByPlat: 'By platform', kknByLine: 'By line', kknLine: 'Line', kknXCap: 'This line does not call at Kirkkonummi travel centre.', kknDest: 'Destination', kknNextDay: '+1 d', kknNone: 'No departures.', kknNote: 'Source: HSL open timetable data (', kknNote2: '). Weekdays = Mon–Fri (departures marked Mon–Thu / Fri run only on those days). Timetables differ on public holidays and around Christmas; check disruptions in the HSL journey planner.', nextTitle: 'Next shifts', nextOk: 'Close', nextCar: 'Vehicle no.', nextCirc: 'Circ. no.', nextTravel: 'Travel', nextTrain: 'Training', hfpNext: 'Next stop', hfpOn: 'In service', hfpOff: 'No HFP signal', hfpErr: 'HFP: no connection', hfpNoTitle: 'Vehicle not on the bus map', hfpNoMsg: 'The position of vehicle {c} was not found on the bus map: the vehicle is not in service or its positioning is not working.', hfpTitle: 'Experiment: HSL open HFP positioning feed. In service = the vehicle reports its position signed in to a route trip (visible on the bus map). No signal = no messages (not in service, not signed in or no data).', nextTest: 'Test mode: past day {d} moved to start now (times differ from the PDF).', nextBreak: 'Break', nextTime: 'Departure time', nextWorkStart: 'Work starts', nextWorkEnd: 'Work ends', nextStops: 'Timing stops',
+    btnNext: 'Next shifts', kmAddTitle: 'Add lines', kmPos: 'Position', kmAdded: 'Added lines', kmLinePick: 'Line', kmHallTitle: 'Deadhead to depot', kmDirHint: 'Tap the route to add it. ⇄ switches direction. Choosing ends with a deadhead or the OK button.', kmHall: 'Deadhead', kmXfer: 'Transfer', kmOk: 'OK', plusMore: 'More', plusFares: 'HSL single ticket prices', plusKkn: 'Kirkkonummi travel centre: departures/timetables', fareTitle: 'HSL single ticket prices', fareAdult: 'Adult', fareChild: 'Child 7–17', fareAdultChild: 'Adult and child (under 18)', fareContactlessAll: 'Contactless', farePens: 'Pensioner / mobility-impaired', fareZones: 'Zones', fareValid: 'Valid (min)', fareValidMach: 'From machine, from purchase (min)', fareApp: 'App, card\nQR ticket, machine', fareContactless: 'Contactless', fareKela: 'HSL card (Kela)', fareMin: ' min', fareNoValid: 'not confirmed', fareNote1: 'Prices valid from 1 January 2026. Source: HSL.', fareNote3: 'Contactless price cap from 2 November 2026: adult single tickets bought by contactless payment only, at most the price of the matching day ticket (2 zones EUR 10.60, 3 zones EUR 12.80, 4 zones EUR 13.80, 5 zones EUR 17.20) within 24 hours.', fareNote4: 'The pensioner (Kela) and mobility-impaired discount applies to the HSL card when the home municipality is in the HSL area or a neighbouring municipality.', kknTitle: 'Kirkkonummi travel centre', kknTitleLine: 'Kirkkonummi travel centre / Terminus', kknNoData: 'Departure times have not been added to the app yet.', kknWd: 'Weekdays', kknSa: 'Sat', kknSu: 'Sun', kknPlat: 'Platform', kknByPlat: 'By platform', kknByLine: 'By line', kknLine: 'Line', kknXCap: 'This line does not call at Kirkkonummi travel centre.', kknDest: 'Destination', kknNextDay: '+1 d', kknNone: 'No departures.', kknNote: 'Source: HSL open timetable data (', kknNote2: '). Weekdays = Mon–Fri (departures marked Mon–Thu / Fri run only on those days). Timetables differ on public holidays and around Christmas; check disruptions in the HSL journey planner.', nextTitle: 'Next shifts', nextOk: 'Close', nextCar: 'Vehicle no.', nextCirc: 'Circ. no.', nextTravel: 'Travel', nextTrain: 'Training', hfpNext: 'Next stop', hfpDl: 'Schedule deviation (min): + ahead, - late', hfpOn: 'In service', hfpOff: 'No HFP signal', hfpErr: 'HFP: no connection', hfpNoTitle: 'Vehicle not on the bus map', hfpNoMsg: 'The position of vehicle {c} was not found on the bus map: the vehicle is not in service or its positioning is not working.', hfpTitle: 'Experiment: HSL open HFP positioning feed. In service = the vehicle reports its position signed in to a route trip (visible on the bus map). No signal = no messages (not in service, not signed in or no data).', nextTest: 'Test mode: past day {d} moved to start now (times differ from the PDF).', nextBreak: 'Break', nextTime: 'Departure time', nextWorkStart: 'Work starts', nextWorkEnd: 'Work ends', nextStops: 'Timing stops',
     nextLine: 'Line number', nextRoute: 'Route', nextUnknown: 'not known', nextType: 'Event',
     infoTitle: 'Read me', infoLoading: 'Loading…', infoFail: 'Could not load the file. Open it directly at: ',
     nextAllDone: 'All events in the list are done. Fetch the data from IVU again.',
@@ -4772,7 +4774,7 @@ var nextClk = null;
 /* v1.81.0-web: KOKEILU: auton "linjalla"-tila HSL:n avoimesta HFP-paikannussyötteestä (MQTT 3.1.1 WebSocketin yli, ei kirjastoa). Tilaus: /hfp/v2/journey/ongoing/vp/bus/<liikennöitsijä>/<auto 5 numeroa>/#.
    Sanomia tulee vain, kun auto on kirjautuneena linja-ajolle (ei esim. halli-/siirtoajolla); mikään muu toiminto ei riipu tästä. Yhteys suljetaan, kun ikkuna suljetaan. */
 var HFP_URL = 'wss://mqtt.hsl.fi:443/', HFP_OPER = '0018';
-var hfp = { ws: null, veh: '', car: '', state: '', last: 0, since: 0, desi: '', stop: '', buf: new Uint8Array(0), ping: 0, gen: 0 };
+var hfp = { ws: null, veh: '', car: '', state: '', last: 0, since: 0, desi: '', stop: '', dl: null, buf: new Uint8Array(0), ping: 0, gen: 0 };
 function hfpSet(state) {
   hfp.state = state;
   var e = $('hfpBadge'); if (!e) return;
@@ -4784,7 +4786,19 @@ function hfpSet(state) {
   var l1 = $('hfpL1'); if (l1 && l1.textContent !== txt) l1.textContent = txt;
   e.classList.toggle('on', on);
   e.title = txt ? T('hfpTitle') : '';
-  hfpShowStop();
+  hfpShowStop(); hfpShowDl();
+}
+/* v1.84.0-web: poikkeama aikataulusta. HFP-sanoman dl = sekunteja aikataulusta: positiivinen = edellä, negatiivinen = myöhässä. Näytetään täysinä minuutteina (alle minuutti = ±0). */
+function hfpDlText(dl) {
+  if (typeof dl !== 'number' || !isFinite(dl)) return '';
+  var m = Math.floor(Math.abs(dl) / 60);
+  return m === 0 ? '\u00B10' : (dl > 0 ? '+' : '-') + m;
+}
+function hfpShowDl() {
+  var e = $('hfpDl'); if (!e) return;
+  var x = hfp.state === 'on' ? hfpDlText(hfp.dl) : '';
+  if (e.textContent !== x) e.textContent = x;
+  e.title = x ? T('hfpDl') : '';
 }
 /* v1.82.7-web: KOKEILU: auton seuraava pysäkki. HFP-topicin next_stop (taso 13) on GTFS:n stop_id; nimi haetaan HSL:n avoimesta pysäkkitiedosta (ArcGIS FeatureServer, ei avainta,
    haetaan vain kun pysäkki vaihtuu ja muistetaan istunnon ajan). Jos nimeä ei saada, näytetään pysäkin tunnus. */
@@ -4818,7 +4832,7 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 window.addEventListener('pageshow', function () { hfpResume(); });
 window.addEventListener('online', function () { hfpResume(); });
 function hfpStop() {
-  hfp.gen++; hfp.veh = ''; hfp.stop = '';
+  hfp.gen++; hfp.veh = ''; hfp.stop = ''; hfp.dl = null;
   if (hfp.ws) { try { hfp.ws.close(); } catch (e) { /* ei väliä */ } hfp.ws = null; }
   if (hfp.ping) { clearInterval(hfp.ping); hfp.ping = 0; }
 }
@@ -4838,7 +4852,7 @@ function hfpStart(car) {
   hfp.car = veh; /* v1.83.1-web: muistetaan auto uudelleenyhdistämistä varten */
   if (hfp.veh === veh && hfp.ws) { hfpSet(hfp.state); return; } /* sama auto: yhteys jatkuu */
   hfpStop();
-  hfp.veh = veh; hfp.since = Date.now(); hfp.last = 0; hfp.desi = ''; hfp.stop = ''; hfp.buf = new Uint8Array(0);
+  hfp.veh = veh; hfp.since = Date.now(); hfp.last = 0; hfp.desi = ''; hfp.stop = ''; hfp.dl = null; hfp.buf = new Uint8Array(0);
   var gen = hfp.gen, ws;
   hfpSet('wait');
   try { ws = new WebSocket(HFP_URL, 'mqtt'); } catch (e) { hfpSet('err'); return; }
@@ -4867,6 +4881,7 @@ function hfpStart(car) {
           var tl = (body[0] << 8) | body[1], off = 2 + tl + (((b[0] >> 1) & 3) ? 2 : 0), topic = new TextDecoder().decode(body.subarray(2, 2 + tl));
           var vp = JSON.parse(new TextDecoder().decode(body.subarray(off))).VP;
           hfp.desi = vp && vp.desi ? String(vp.desi) : hfp.desi;
+          hfp.dl = vp && typeof vp.dl === 'number' ? vp.dl : null; /* v1.84.0-web */
           var ns = topic.split('/')[13]; /* /hfp/v2/journey/ongoing/vp/bus/<oper>/<auto>/<reitti>/<suunta>/<määränpää>/<lähtöaika>/<next_stop>/... */
           hfp.stop = /^\d{5,8}$/.test(ns || '') ? ns : '';
           if (hfp.stop) hfpLookup(hfp.stop);
@@ -4918,6 +4933,7 @@ function nextShowDialog(blocks, msg, head, model) {
       var hbd = document.createElement('span'); hbd.id = 'hfpBadge'; /* v1.81.0-web: HFP-tila; v1.82.9-web: rivit: tila + seuraava pysäkki */
       var hl1 = document.createElement('span'); hl1.id = 'hfpL1'; var hl2 = document.createElement('span'); hl2.id = 'hfpNextStop';
       hbd.appendChild(hl1); hbd.appendChild(hl2); sp.appendChild(hbd);
+      var hdl = document.createElement('span'); hdl.id = 'hfpDl'; sp.appendChild(hdl); /* v1.84.0-web: poikkeama aikataulusta */
     } else sp.appendChild(b);
     hd.appendChild(sp);
   });
