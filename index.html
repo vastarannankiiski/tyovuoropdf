@@ -292,7 +292,7 @@ button.nextbtn:hover:not(:disabled) { background: var(--accent); filter: brightn
 #nextBox #nextHead2 #hfpBadge.on #hfpL1 { color: #2da44e; font-weight: 600; }
 #nextBox #nextHead2 #hfpNextStop { color: var(--ink); font-weight: 600; max-width: 9.5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* v1.82.9-web: "→ pysäkki" */
 #nextBox #nextHead2 #hfpNextStop:empty { display: none; }
-#nextBox #nextHead2 #hfpDl { display: flex; align-items: center; align-self: stretch; font-size: .68rem; font-weight: 600; margin-left: 4px; color: var(--ink); white-space: nowrap; } /* v1.84.0-web: poikkeama aikataulusta (HFP dl), sama kirjainkoko kuin tila-/pysäkkirivillä */
+#nextBox #nextHead2 #hfpDl { display: flex; align-items: center; align-self: stretch; font: inherit; font-weight: 700; margin-left: 4px; color: var(--ink); white-space: nowrap; } /* v1.84.0-web: poikkeama aikataulusta (HFP dl); v1.84.1-web: sama fontti ja koko kuin Kiertonro ja Auton nro (lihavoitu, otsikon koko) */
 #nextBox #nextHead2 #hfpDl:empty { display: none; }
 #nextBox #nextHead2 a.carlk:hover, #nextBox #nextHead2 a.carlk:focus-visible { border-color: var(--accent); }
 #nextBox #nextHead2 a.carlk:not([href]) { cursor: default; border-color: transparent; background: none; padding: 0; }
@@ -308,9 +308,9 @@ button.nextbtn:hover:not(:disabled) { background: var(--accent); filter: brightn
 #nextBox:not(.showstops) .nstops { display: none; }
 @media (max-width: 480px) { #nextBox #nextHead2 { flex-wrap: wrap; gap: 4px 10px; font-size: .9rem; align-items: center; } #nextBox #nextR #btnNextStops { padding: 3px 6px; } }
 @media (max-width: 480px) { #nextBox #nextHead2 > span { white-space: nowrap; } #nextBox #nextHead2 a.carlk { padding: 2px 7px; } #nextBox #nextHead2 #hfpBadge { margin-left: 4px; } #nextBox #nextHead2 #hfpDl { margin-left: 2px; } } /* v1.81.2-web: Kiertonro, Auton nro ja HFP-tila samalle riville */
-@media (max-width: 420px) { #nextBox #nextHead2 { font-size: .8rem; gap: 4px 8px; } #nextBox #nextHead2 #hfpBadge, #nextBox #nextHead2 #hfpDl { font-size: .64rem; } }
-@media (max-width: 380px) { #nextOverlay { padding: 6px; } #nextBox { padding: 12px 10px; } #nextBox #nextHead2 { font-size: .78rem; gap: 4px 6px; } #nextBox #nextHead2 a.carlk { padding: 1px 5px; } #nextBox #nextHead2 #hfpBadge { font-size: .62rem; margin-left: 3px; } #nextBox #nextHead2 #hfpDl { font-size: .62rem; margin-left: 2px; } }
-@media (max-width: 340px) { #nextBox #nextHead2 { font-size: .72rem; } #nextBox #nextHead2 #hfpBadge, #nextBox #nextHead2 #hfpDl { font-size: .58rem; } }
+@media (max-width: 420px) { #nextBox #nextHead2 { font-size: .8rem; gap: 4px 8px; } #nextBox #nextHead2 #hfpBadge { font-size: .64rem; } }
+@media (max-width: 380px) { #nextOverlay { padding: 6px; } #nextBox { padding: 12px 10px; } #nextBox #nextHead2 { font-size: .78rem; gap: 4px 6px; } #nextBox #nextHead2 a.carlk { padding: 1px 5px; } #nextBox #nextHead2 #hfpBadge { font-size: .62rem; margin-left: 3px; } #nextBox #nextHead2 #hfpDl { margin-left: 2px; } }
+@media (max-width: 340px) { #nextBox #nextHead2 { font-size: .72rem; } #nextBox #nextHead2 #hfpBadge { font-size: .58rem; } }
 #nextBox #nextBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 /* v1.71.89-web: kun ikkuna on auki, sivun "vedä alas päivittääksesi" (pull-to-refresh) ja vierityksen ketjutus estetään, ettei alaspäin vetäminen lataa sivua uudelleen ja sulje ikkunaa */
 html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body, html:has(#infoOverlay:not([hidden])), html:has(#infoOverlay:not([hidden])) body { overscroll-behavior: none; }
@@ -468,7 +468,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.84.0-web';
+var APP_VERSION = '1.84.1-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
