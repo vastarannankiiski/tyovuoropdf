@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.84.3-web';
+var APP_VERSION = '1.84.6-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -651,6 +651,7 @@ var GROUP2_LABELS = [
   /* englanninkieliset vientiotsikot, kanoninen avain GROUP2_EN_TO_FI:ssä */
   'Work time', 'Paid time', 'Break time',
   'SID/Matkustus HSL', /* v1.80.0-web: Sidonnaisuus/Matkustus HSL (luetaan, ei näytetä) */
+  'SID työksi', /* v1.84.5-web: IVU:n uusi kenttä (sidonnaisuusaika työksi, esim. "Tauko (sidonnaisuusaika)" 00:31); luetaan, ei näytetä */
   'Työtunnit'
 ];
 var GROUP2_EN_TO_FI = {
@@ -1120,7 +1121,8 @@ function isDayOffCode(s) {
   var t = trim(s);
   return t.indexOf('Day off') >= 0 || t.indexOf('day off') >= 0 || t.indexOf('apaapäivä') >= 0 ||
     t === 'VP' || t.substr(0, 3) === 'VP,' || t.substr(0, 3) === 'VP ' ||
-    t.indexOf('Pekkanen') >= 0; /* v1.70.1-web: pekkaspäivä ("Pekkanen (5 päivää)") */
+    t.indexOf('Pekkanen') >= 0 || /* v1.70.1-web: pekkaspäivä ("Pekkanen (5 päivää)") */
+    /(^|[\s,])ETJ([\s,]|$)/.test(t) || t.indexOf('Continuation of previous') >= 0; /* v1.84.4-web: "ETJ, Continuation of previous work day" = edellisen työvuoron jatkuminen tälle päivälle = vapaapäivä (VP) */
 }
 
 /* v1.43.0-web: päivän alkamis- ja päättymisaika sekä Työaika lasketaan yksityiskohtaisesta erittelystä (tapahtumista):
@@ -1548,10 +1550,10 @@ var FIELD_KEY = ['Työaika', 'Laskennallinen työaika', 'Palkaton taukoaika', 'P
   'Ylityö 50%', 'Ylityö 100%']; /* v1.55.0-web: Kilometrikorvaus; v1.39.0-web: ylityökentät; v1.48.0-web: Pyhäpäivälisä, Joulutyölisä; v1.49.0-web: Hälytystyölisä; v1.50.0-web: Koulutus, Matkustus */
 var FIELD_KM = 16; /* v1.55.0-web: Kilometrikorvaus (km): arvo on kilometrejä, ei HH:MM */
 var FIELD_DAYLABEL = {
-  fi: ['Työaika', 'Palkkatunnit', 'Palkaton tauko', 'Palkallinen tauko',
+  fi: ['Työaika', 'Palkkatunnit', 'Palkaton taukoaika', 'Palkallinen tauko',
     'Taukoaika', 'Iltalisä', 'Yölisä',
     'Lauantailisä 1', 'Lauantailisä 2', 'Sunnuntailisä', 'Pyhäpäivälisä', 'Joulutyölisä', 'Vapaapäivätyö', 'Hälytyskorvaus', 'Koulutus', 'Matkustus', 'Kilometrikorvaus', 'Ylityö 50%', 'Ylityö 100%'],
-  en: ['Work time', 'Paid time', 'Unpaid break', 'Paid break',
+  en: ['Work time', 'Paid time', 'Unpaid break time', 'Paid break',
     'Break time', 'Evening Premium', 'Night Premium',
     'Saturday Premium 1', 'Saturday Premium 2', 'Sunday Premium', 'Public Holiday Premium', 'Christmas Premium', 'Day-off work', 'Emergency Call Compensation', 'Training', 'Travel', 'Mileage allowance', 'Overtime 50%', 'Overtime 100%']
 };
@@ -1752,12 +1754,30 @@ function buildRowsForDay(raw, ins, showTimingStops, lang, travelKm) {
   return rows;
 }
 
-function buildSummaryLine(info, lang, standby) {
+/* v1.84.6-web: päivän palkaton taukoaika (min): IVU:n kenttä "Palkaton taukoaika", ja jos sitä ei ole (IVU JSON), lasketaan
+   "Tauko (palkaton)" -tapahtumien kestoista (sama sääntö kuin työajan laskennassa). */
+function unpaidBreakOfDay(info, raw) {
+  if (info.has('Palkaton taukoaika')) return parseHHMMToMinutes(info.get('Palkaton taukoaika'));
+  var min = 0;
+  for (var i = 0; i < raw.length; i++) {
+    var t = String(raw[i].evType || '').toLowerCase();
+    if (raw[i].isLinjaAjo || t.substr(0, 5) !== 'tauko' || isStandbyType(raw[i].evType) || t.indexOf('palkallinen') >= 0) continue;
+    var a = clockToMinutes(raw[i].startTime), b = clockToMinutes(raw[i].endTime);
+    if (a < 0 || b < 0) continue;
+    if (b < a) b += 1440;
+    min += b - a;
+  }
+  return min;
+}
+function buildSummaryLine(info, lang, standby, unpaid) {
   var parts = [];
   var labels = FIELD_DAYLABEL[lang === 'en' ? 'en' : 'fi'];
   /* v1.40.1-web: IVU:n omia Ylityö 50 % / 100 % -kenttiä (viimeiset kaksi) ei näytetä päivän yhteenvedossa; ylityö lasketaan vain jakson tasolla */
-  for (var i = 0; i < FIELD_KEY.length - 2; i++)
+  for (var i = 0; i < FIELD_KEY.length - 2; i++) {
+    if (i === 2) { if (unpaid > 0) parts.push(labels[2] + ' ' + formatMinutesHHMM(unpaid)); continue; } /* v1.84.6-web: Palkaton taukoaika (lasketaan tarvittaessa tapahtumista) */
+    if (i === 3) continue; /* v1.84.6-web: Palkallinen taukoaika ei näy yhteenvedoissa (sama kuin Pascal) */
     if (info.has(FIELD_KEY[i]) && !(FIELD_KEY[i] === 'Taukoaika' && parseHHMMToMinutes(info.get(FIELD_KEY[i])) <= 0) && !(i === FIELD_KM && parseKmHund(info.get(FIELD_KEY[i])) <= 0)) parts.push(labels[i] + ' ' + (i === FIELD_KM ? formatKm(parseKmHund(info.get(FIELD_KEY[i]))) + ' km' : info.get(FIELD_KEY[i])));
+  }
   if (standby && standby.count > 0)
     parts.push(STANDBY_DAYLABEL[lang === 'en' ? 'en' : 'fi'] + ' ' + formatMinutesHHMM(standby.min));
   return parts.join('  ' + BULLET + '  ');
@@ -1812,6 +1832,8 @@ function buildDisplay(days, showTimingStops, lang, showIcons) {
     var raw = buildRawEvents(days[i].events);
     var sb = standbyOfDay(raw);
     if (sb.count > 0) { sbTotal += sb.min; sbSeen = true; }
+    var ub = unpaidBreakOfDay(days[i].info, raw); /* v1.84.6-web */
+    if (ub > 0) { totalMin[2] += ub; seen[2] = true; }
     var ins = detectInsertions(raw);
     out.push({
       weekdayFull: weekdayFull(days[i].weekday, lang),
@@ -1820,12 +1842,12 @@ function buildDisplay(days, showTimingStops, lang, showIcons) {
       workStart: formatOutTime(days[i].info.get('Alkaminen') || '', lang),
       workEnd: formatOutTime(days[i].info.get('Päättyminen') || '', lang),
       rows: (function (rr) { return showIcons === false ? stripRowIcons(rr) : rr; })(buildRowsForDay(raw, ins, showTimingStops, lang, days[i].info.has('Kilometrikorvaus') ? parseKmHund(days[i].info.get('Kilometrikorvaus')) : 0)),
-      summaryLine: buildSummaryLine(days[i].info, lang, sb),
+      summaryLine: buildSummaryLine(days[i].info, lang, sb, ub),
       retro: buildRetroInfo(days[i].info, raw, sb, lang), /* v1.60.0-web: retro-ulkoasun lisätiedot */
       leave: days[i].leave === true
     });
     for (var k = 0; k < FIELD_KEY.length; k++)
-      if (days[i].info.has(FIELD_KEY[k]) && !(FIELD_KEY[k] === 'Taukoaika' && parseHHMMToMinutes(days[i].info.get(FIELD_KEY[k])) <= 0) && !(k === FIELD_KM && parseKmHund(days[i].info.get(FIELD_KEY[k])) <= 0)) {
+      if (k !== 2 && k !== 3 && days[i].info.has(FIELD_KEY[k]) && !(FIELD_KEY[k] === 'Taukoaika' && parseHHMMToMinutes(days[i].info.get(FIELD_KEY[k])) <= 0) && !(k === FIELD_KM && parseKmHund(days[i].info.get(FIELD_KEY[k])) <= 0)) {
         totalMin[k] += k === FIELD_KM ? parseKmHund(days[i].info.get(FIELD_KEY[k])) : parseHHMMToMinutes(days[i].info.get(FIELD_KEY[k]));
         seen[k] = true;
       }
