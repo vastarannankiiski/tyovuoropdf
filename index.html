@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.84.8-web';
+var APP_VERSION = '1.84.9-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -5457,7 +5457,7 @@ function plusCancel() {
     var inp = plusEl('input'); inp.type = 'date'; inp.value = n.getFullYear() + '-' + pd(n.getMonth() + 1) + '-' + pd(n.getDate());
     inp.setAttribute('aria-label', T('cxDate')); inp.style.cssText = 'font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit;flex:none';
     row.appendChild(inp);
-    var b = plusEl('button', 'pchoice', T('cxFetch')); b.type = 'button'; row.appendChild(b);
+    var b = plusEl('button', 'pchoice', T('cxFetch')); b.type = 'button'; b.style.cssText = 'background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600'; row.appendChild(b); /* v1.84.9-web: sininen Hae-painike */
     var st = plusEl('div', 'pnote', ''); st.style.margin = '0 0 6px'; body.appendChild(st);
     var host = plusEl('div', 'plist kl'); body.appendChild(host);
     var link = plusEl('a', '', T('cxOpen')); link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'display:inline-block;margin-top:8px;font-size:.85rem';
@@ -5471,7 +5471,10 @@ function plusCancel() {
       host.innerHTML = ''; st.textContent = T('cxLoading'); b.disabled = true;
       fetch(CX_API + '?date=' + d).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
         if (my !== seq) return;
-        var it = j && j.items ? j.items : [];
+        var it = (j && j.items ? j.items : []).slice();
+        /* v1.84.9-web: ensisijainen lajitteluavain linja (numero, sitten kirjainpääte), toissijainen lähtöaika */
+        var lk = function (x) { var m = /^(\d+)(.*)$/.exec(x.line) || ['', '0', x.line]; return ('0000' + m[1]).slice(-4) + (m[2] + '   ').slice(0, 3); };
+        it.sort(function (a, c) { var ka = lk(a), kc = lk(c); return ka < kc ? -1 : ka > kc ? 1 : (a.start < c.start ? -1 : a.start > c.start ? 1 : 0); });
         st.textContent = it.length ? T('cxCount').replace('{n}', it.length).replace('{d}', d.split('-').reverse().join('.')) : T('cxNone');
         if (!it.length) return;
         var tb = plusEl('table', 'kt'), hd = plusEl('tr');
