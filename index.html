@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.84.6-web';
+var APP_VERSION = '1.84.8-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -3493,7 +3493,7 @@ var I18N = {
     tbPrint: 'Tulosta / Tallenna PDF',
     tbHint: 'Valitse tulostimeksi &quot;Tallenna PDF:nä&quot;, paperikoko A4, marginaalit: ei mitään, poista otsikot ja alatunnisteet, mittakaava 100&nbsp;%.',
     flagFi: 'Suomi', flagEn: 'English',
-    btnNext: 'Seuraavat vuorot', kmAddTitle: 'Lisää linjoja', kmPos: 'Sijainti', kmAdded: 'Lisätyt linjat', kmLinePick: 'Linja', kmHallTitle: 'Halliajo varikolle', kmDirHint: 'Napauta reittiä lisätäksesi sen. ⇄ vaihtaa suunnan. Valinta päättyy halliajoon tai OK-painikkeeseen.', kmHall: 'Halliajo', kmXfer: 'Siirtoajo', kmOk: 'OK', plusMore: 'Lisätoiminnot', plusFares: 'HSL-kertalippujen hinnat', plusKkn: 'Kirkkonummen matkakeskus: lähdöt/aikataulut', plusDisab: 'EUn vammaiskortti', disabTitle: 'EUn vammaiskortti', disabAlt: 'EU:n vammaiskortti (EU Disability Card), esimerkkikuva', fareTitle: 'HSL-kertalippujen hinnat', fareAdult: 'Aikuinen', fareChild: 'Lapsi 7–17', fareAdultChild: 'Aikuinen ja lapsi (alle 18 v)', fareContactlessAll: 'Lähimaksu', farePens: 'Eläkeläinen / liikkumisrajoite', fareZones: 'Vyöhykkeet', fareValid: 'Voimassa (min)', fareValidMach: 'Automaatilta ostohetkestä (min)', fareApp: 'Sovellus, kortti\nQR-lippu, automaatti', fareContactless: 'Lähimaksu', fareKela: 'HSL-kortti (Kela)', fareMin: ' min', fareNoValid: 'ei vahvistettu', fareNote1: 'Hinnat voimassa 1.1.2026 alkaen. Lähde: HSL.', fareNote3: 'Lähimaksun hintakatto 2.11.2026 alkaen: vain aikuisten lähimaksulla ostetut kertaliput, enintään vastaavan vyöhykkeen päivälipun hinta (2 vyöhykettä 10,60 €, 3 vyöhykettä 12,80 €, 4 vyöhykettä 13,80 €, 5 vyöhykettä 17,20 €) 24 tunnissa.', fareNote4: 'Eläkeläisen (Kela) ja liikkumisrajoitteisen alennus koskee HSL-korttia, kun kotikunta on HSL-alueella tai sen naapurikunnassa.', kknTitle: 'Kirkkonummen matkakeskus', kknTitleLine: 'Kirkkonummen matkakeskus / Päätepysäkki', kknNoData: 'Lähtöaikoja ei ole vielä lisätty sovellukseen.', kknWd: 'Arki', kknSa: 'La', kknSu: 'Su', kknPlat: 'Laituri', kknByPlat: 'Laiturin mukaan', kknByLine: 'Linjan mukaan', kknLine: 'Linja', kknXCap: 'Linja ei pysähdy Kirkkonummen matkakeskuksessa.', kknDest: 'Määränpää', kknNextDay: '+1 pv', kknNone: 'Ei lähtöjä tälle päivälle.', kknNote: 'Lähde: HSL:n avoin aikatauladata (', kknNote2: '). Arki = ma–pe (ma–to / pe -merkityt lähdöt ajavat vain kyseisinä päivinä). Pyhäpäivinä ja joulun aikaan aikataulu poikkeaa; häiriöt tarkista HSL:n reittioppaasta.', nextTitle: 'Seuraavat vuorot', nextOk: 'Sulje', nextCar: 'Auton nro', nextCirc: 'Kiertonro', nextTravel: 'Matkustus', nextTrain: 'Koulutus', hfpNext: 'Seuraava pysäkki', hfpDl: 'Poikkeama aikataulusta (min): + edellä, - myöhässä', hfpOn: 'Linjalla', hfpOff: 'Ei HFP-signaalia', hfpErr: 'HFP: ei yhteyttä', hfpNoTitle: 'Auto ei näy bussitutkassa', hfpNoMsg: 'Auton {c} sijaintia ei löydy bussitutkasta: auto ei ole linjalla tai sen paikannus ei toimi.', hfpTitle: 'Kokeilu: HSL:n avoin HFP-paikannussyöte. Linjalla = auto lähettää sijaintia kirjautuneena linja-ajolle (näkyy bussitutkassa). Ei signaalia = ei sanomia (ei linjalla, ei kirjautunut tai ei dataa).', nextTest: 'Testitila: mennyt päivä {d} siirretty alkamaan nyt (kellonajat eivät ole työvuorolistan mukaiset).', nextBreak: 'Tauko', nextTime: 'Lähtöaika', nextWorkStart: 'Työ\u00A0alkaa', nextWorkEnd: 'Työ\u00A0loppuu', nextStops: 'Väliaikapysäkit',
+    btnNext: 'Seuraavat vuorot', kmAddTitle: 'Lisää linjoja', kmPos: 'Sijainti', kmAdded: 'Lisätyt linjat', kmLinePick: 'Linja', kmHallTitle: 'Halliajo varikolle', kmDirHint: 'Napauta reittiä lisätäksesi sen. ⇄ vaihtaa suunnan. Valinta päättyy halliajoon tai OK-painikkeeseen.', kmHall: 'Halliajo', kmXfer: 'Siirtoajo', kmOk: 'OK', plusMore: 'Lisätoiminnot', plusFares: 'HSL-kertalippujen hinnat', plusKkn: 'Kirkkonummen matkakeskus: lähdöt/aikataulut', plusDisab: 'EUn vammaiskortti', disabTitle: 'EUn vammaiskortti', disabAlt: 'EU:n vammaiskortti (EU Disability Card), esimerkkikuva', plusCancel: 'Peruutetut vuorot', cxDate: 'Päivä', cxFetch: 'Hae', cxOpen: 'Avaa HSL Reittiloki', cxLoading: 'Haetaan…', cxNone: 'Ei peruttuja lähtöjä Kirkkonummen linjoilla.', cxCount: '{n} peruttua lähtöä Kirkkonummen linjoilla (171–184, 901–911), {d}', cxError: 'Haku epäonnistui. Yritä hetken kuluttua uudelleen.', cxLineH: 'Linja', cxDirH: 'Suunta', cxTimeH: 'Lähtö', cxRouteH: 'Reitti', cxStatusH: 'Tilanne', fareTitle: 'HSL-kertalippujen hinnat', fareAdult: 'Aikuinen', fareChild: 'Lapsi 7–17', fareAdultChild: 'Aikuinen ja lapsi (alle 18 v)', fareContactlessAll: 'Lähimaksu', farePens: 'Eläkeläinen / liikkumisrajoite', fareZones: 'Vyöhykkeet', fareValid: 'Voimassa (min)', fareValidMach: 'Automaatilta ostohetkestä (min)', fareApp: 'Sovellus, kortti\nQR-lippu, automaatti', fareContactless: 'Lähimaksu', fareKela: 'HSL-kortti (Kela)', fareMin: ' min', fareNoValid: 'ei vahvistettu', fareNote1: 'Hinnat voimassa 1.1.2026 alkaen. Lähde: HSL.', fareNote3: 'Lähimaksun hintakatto 2.11.2026 alkaen: vain aikuisten lähimaksulla ostetut kertaliput, enintään vastaavan vyöhykkeen päivälipun hinta (2 vyöhykettä 10,60 €, 3 vyöhykettä 12,80 €, 4 vyöhykettä 13,80 €, 5 vyöhykettä 17,20 €) 24 tunnissa.', fareNote4: 'Eläkeläisen (Kela) ja liikkumisrajoitteisen alennus koskee HSL-korttia, kun kotikunta on HSL-alueella tai sen naapurikunnassa.', kknTitle: 'Kirkkonummen matkakeskus', kknTitleLine: 'Kirkkonummen matkakeskus / Päätepysäkki', kknNoData: 'Lähtöaikoja ei ole vielä lisätty sovellukseen.', kknWd: 'Arki', kknSa: 'La', kknSu: 'Su', kknPlat: 'Laituri', kknByPlat: 'Laiturin mukaan', kknByLine: 'Linjan mukaan', kknLine: 'Linja', kknXCap: 'Linja ei pysähdy Kirkkonummen matkakeskuksessa.', kknDest: 'Määränpää', kknNextDay: '+1 pv', kknNone: 'Ei lähtöjä tälle päivälle.', kknNote: 'Lähde: HSL:n avoin aikatauladata (', kknNote2: '). Arki = ma–pe (ma–to / pe -merkityt lähdöt ajavat vain kyseisinä päivinä). Pyhäpäivinä ja joulun aikaan aikataulu poikkeaa; häiriöt tarkista HSL:n reittioppaasta.', nextTitle: 'Seuraavat vuorot', nextOk: 'Sulje', nextCar: 'Auton nro', nextCirc: 'Kiertonro', nextTravel: 'Matkustus', nextTrain: 'Koulutus', hfpNext: 'Seuraava pysäkki', hfpDl: 'Poikkeama aikataulusta (min): + edellä, - myöhässä', hfpOn: 'Linjalla', hfpOff: 'Ei HFP-signaalia', hfpErr: 'HFP: ei yhteyttä', hfpNoTitle: 'Auto ei näy bussitutkassa', hfpNoMsg: 'Auton {c} sijaintia ei löydy bussitutkasta: auto ei ole linjalla tai sen paikannus ei toimi.', hfpTitle: 'Kokeilu: HSL:n avoin HFP-paikannussyöte. Linjalla = auto lähettää sijaintia kirjautuneena linja-ajolle (näkyy bussitutkassa). Ei signaalia = ei sanomia (ei linjalla, ei kirjautunut tai ei dataa).', nextTest: 'Testitila: mennyt päivä {d} siirretty alkamaan nyt (kellonajat eivät ole työvuorolistan mukaiset).', nextBreak: 'Tauko', nextTime: 'Lähtöaika', nextWorkStart: 'Työ\u00A0alkaa', nextWorkEnd: 'Työ\u00A0loppuu', nextStops: 'Väliaikapysäkit',
     nextLine: 'Linjan numero', nextRoute: 'Reitti', nextUnknown: 'ei tiedossa', nextType: 'Tapahtuma',
     infoTitle: 'Lue minut', infoLoading: 'Ladataan…', infoFail: 'Tiedoston lataus epäonnistui. Avaa se suoraan osoitteesta: ',
     nextAllDone: 'Kaikki listan tapahtumat on ajettu. Hae tiedot uudelleen IVU:sta.',
@@ -3587,7 +3587,7 @@ var I18N = {
     tbPrint: 'Print / Save PDF',
     tbHint: 'Choose &quot;Save as PDF&quot; as the printer, paper size A4, margins: none, turn off headers and footers, scale 100&nbsp;%.',
     flagFi: 'Suomi', flagEn: 'English',
-    btnNext: 'Next shifts', kmAddTitle: 'Add lines', kmPos: 'Position', kmAdded: 'Added lines', kmLinePick: 'Line', kmHallTitle: 'Deadhead to depot', kmDirHint: 'Tap the route to add it. ⇄ switches direction. Choosing ends with a deadhead or the OK button.', kmHall: 'Deadhead', kmXfer: 'Transfer', kmOk: 'OK', plusMore: 'More', plusFares: 'HSL single ticket prices', plusKkn: 'Kirkkonummi travel centre: departures/timetables', plusDisab: 'EU Disability Card', disabTitle: 'EU Disability Card', disabAlt: 'EU Disability Card, sample image', fareTitle: 'HSL single ticket prices', fareAdult: 'Adult', fareChild: 'Child 7–17', fareAdultChild: 'Adult and child (under 18)', fareContactlessAll: 'Contactless', farePens: 'Pensioner / mobility-impaired', fareZones: 'Zones', fareValid: 'Valid (min)', fareValidMach: 'From machine, from purchase (min)', fareApp: 'App, card\nQR ticket, machine', fareContactless: 'Contactless', fareKela: 'HSL card (Kela)', fareMin: ' min', fareNoValid: 'not confirmed', fareNote1: 'Prices valid from 1 January 2026. Source: HSL.', fareNote3: 'Contactless price cap from 2 November 2026: adult single tickets bought by contactless payment only, at most the price of the matching day ticket (2 zones EUR 10.60, 3 zones EUR 12.80, 4 zones EUR 13.80, 5 zones EUR 17.20) within 24 hours.', fareNote4: 'The pensioner (Kela) and mobility-impaired discount applies to the HSL card when the home municipality is in the HSL area or a neighbouring municipality.', kknTitle: 'Kirkkonummi travel centre', kknTitleLine: 'Kirkkonummi travel centre / Terminus', kknNoData: 'Departure times have not been added to the app yet.', kknWd: 'Weekdays', kknSa: 'Sat', kknSu: 'Sun', kknPlat: 'Platform', kknByPlat: 'By platform', kknByLine: 'By line', kknLine: 'Line', kknXCap: 'This line does not call at Kirkkonummi travel centre.', kknDest: 'Destination', kknNextDay: '+1 d', kknNone: 'No departures.', kknNote: 'Source: HSL open timetable data (', kknNote2: '). Weekdays = Mon–Fri (departures marked Mon–Thu / Fri run only on those days). Timetables differ on public holidays and around Christmas; check disruptions in the HSL journey planner.', nextTitle: 'Next shifts', nextOk: 'Close', nextCar: 'Vehicle no.', nextCirc: 'Circ. no.', nextTravel: 'Travel', nextTrain: 'Training', hfpNext: 'Next stop', hfpDl: 'Schedule deviation (min): + ahead, - late', hfpOn: 'In service', hfpOff: 'No HFP signal', hfpErr: 'HFP: no connection', hfpNoTitle: 'Vehicle not on the bus map', hfpNoMsg: 'The position of vehicle {c} was not found on the bus map: the vehicle is not in service or its positioning is not working.', hfpTitle: 'Experiment: HSL open HFP positioning feed. In service = the vehicle reports its position signed in to a route trip (visible on the bus map). No signal = no messages (not in service, not signed in or no data).', nextTest: 'Test mode: past day {d} moved to start now (times differ from the PDF).', nextBreak: 'Break', nextTime: 'Departure time', nextWorkStart: 'Work\u00A0starts', nextWorkEnd: 'Work\u00A0ends', nextStops: 'Timing stops',
+    btnNext: 'Next shifts', kmAddTitle: 'Add lines', kmPos: 'Position', kmAdded: 'Added lines', kmLinePick: 'Line', kmHallTitle: 'Deadhead to depot', kmDirHint: 'Tap the route to add it. ⇄ switches direction. Choosing ends with a deadhead or the OK button.', kmHall: 'Deadhead', kmXfer: 'Transfer', kmOk: 'OK', plusMore: 'More', plusFares: 'HSL single ticket prices', plusKkn: 'Kirkkonummi travel centre: departures/timetables', plusDisab: 'EU Disability Card', disabTitle: 'EU Disability Card', disabAlt: 'EU Disability Card, sample image', plusCancel: 'Cancelled trips', cxDate: 'Date', cxFetch: 'Fetch', cxOpen: 'Open HSL Reittiloki', cxLoading: 'Loading…', cxNone: 'No cancelled trips on the Kirkkonummi lines.', cxCount: '{n} cancelled trips on the Kirkkonummi lines (171–184, 901–911), {d}', cxError: 'Fetch failed. Please try again in a moment.', cxLineH: 'Line', cxDirH: 'Dir.', cxTimeH: 'Departs', cxRouteH: 'Route', cxStatusH: 'Status', fareTitle: 'HSL single ticket prices', fareAdult: 'Adult', fareChild: 'Child 7–17', fareAdultChild: 'Adult and child (under 18)', fareContactlessAll: 'Contactless', farePens: 'Pensioner / mobility-impaired', fareZones: 'Zones', fareValid: 'Valid (min)', fareValidMach: 'From machine, from purchase (min)', fareApp: 'App, card\nQR ticket, machine', fareContactless: 'Contactless', fareKela: 'HSL card (Kela)', fareMin: ' min', fareNoValid: 'not confirmed', fareNote1: 'Prices valid from 1 January 2026. Source: HSL.', fareNote3: 'Contactless price cap from 2 November 2026: adult single tickets bought by contactless payment only, at most the price of the matching day ticket (2 zones EUR 10.60, 3 zones EUR 12.80, 4 zones EUR 13.80, 5 zones EUR 17.20) within 24 hours.', fareNote4: 'The pensioner (Kela) and mobility-impaired discount applies to the HSL card when the home municipality is in the HSL area or a neighbouring municipality.', kknTitle: 'Kirkkonummi travel centre', kknTitleLine: 'Kirkkonummi travel centre / Terminus', kknNoData: 'Departure times have not been added to the app yet.', kknWd: 'Weekdays', kknSa: 'Sat', kknSu: 'Sun', kknPlat: 'Platform', kknByPlat: 'By platform', kknByLine: 'By line', kknLine: 'Line', kknXCap: 'This line does not call at Kirkkonummi travel centre.', kknDest: 'Destination', kknNextDay: '+1 d', kknNone: 'No departures.', kknNote: 'Source: HSL open timetable data (', kknNote2: '). Weekdays = Mon–Fri (departures marked Mon–Thu / Fri run only on those days). Timetables differ on public holidays and around Christmas; check disruptions in the HSL journey planner.', nextTitle: 'Next shifts', nextOk: 'Close', nextCar: 'Vehicle no.', nextCirc: 'Circ. no.', nextTravel: 'Travel', nextTrain: 'Training', hfpNext: 'Next stop', hfpDl: 'Schedule deviation (min): + ahead, - late', hfpOn: 'In service', hfpOff: 'No HFP signal', hfpErr: 'HFP: no connection', hfpNoTitle: 'Vehicle not on the bus map', hfpNoMsg: 'The position of vehicle {c} was not found on the bus map: the vehicle is not in service or its positioning is not working.', hfpTitle: 'Experiment: HSL open HFP positioning feed. In service = the vehicle reports its position signed in to a route trip (visible on the bus map). No signal = no messages (not in service, not signed in or no data).', nextTest: 'Test mode: past day {d} moved to start now (times differ from the PDF).', nextBreak: 'Break', nextTime: 'Departure time', nextWorkStart: 'Work\u00A0starts', nextWorkEnd: 'Work\u00A0ends', nextStops: 'Timing stops',
     nextLine: 'Line number', nextRoute: 'Route', nextUnknown: 'not known', nextType: 'Event',
     infoTitle: 'Read me', infoLoading: 'Loading…', infoFail: 'Could not load the file. Open it directly at: ',
     nextAllDone: 'All events in the list are done. Fetch the data from IVU again.',
@@ -5436,6 +5436,64 @@ function plusDisab() {
     body.appendChild(im);
   });
 }
+/* v1.84.8-web: Peruutetut vuorot (Lisätoiminnot / Suomen lipun 5 napautusta): Kirkkonummen linjojen (171-184, 901-911) peruutetut lähdöt, molemmat suunnat,
+   valitulle päivälle. Reittilokin rajapinta sallii selainkutsut vain omalta sivultaan, joten haku tehdään Cloudflare Workerin (cloudflare_worker.js) kautta. */
+var CX_API = 'https://tvl-peruutukset.jyri-rannisto.workers.dev/';
+var CX_KIND = {
+  fi: { CANCEL_DEPARTURE: 'Peruttu', TIS_ERROR: 'Peruttu (järjestelmävirhe)', BLOCK_FIRST_DEPARTURE_LATE: 'Peruttu (kierron 1. lähtö myöhässä)', LATE_DEPARTURE: 'Peruttu (lähtö myöhässä)',
+    DEPARTURED_AFTER_NEXT_JOURNEY: 'Peruttu (lähti seuraavan vuoron jälkeen)', SKIPPED_STOP_CALLS: 'Pysäkkejä ohitettu', DETOUR: 'Poikkeusreitti' },
+  en: { CANCEL_DEPARTURE: 'Cancelled', TIS_ERROR: 'Cancelled (system error)', BLOCK_FIRST_DEPARTURE_LATE: 'Cancelled (first departure of the block late)', LATE_DEPARTURE: 'Cancelled (departure late)',
+    DEPARTURED_AFTER_NEXT_JOURNEY: 'Cancelled (left after the next trip)', SKIPPED_STOP_CALLS: 'Stops skipped', DETOUR: 'Detour' }
+};
+var CX_EFFECT = {
+  fi: { CANCEL_ENTIRE_DEPARTURE: 'koko lähtö', CANCEL_STOPS_FROM_START: 'alkupää', CANCEL_STOPS_FROM_END: 'loppupää', CANCEL_STOPS_FROM_MIDDLE: 'keskiosa' },
+  en: { CANCEL_ENTIRE_DEPARTURE: 'entire trip', CANCEL_STOPS_FROM_START: 'start of trip', CANCEL_STOPS_FROM_END: 'end of trip', CANCEL_STOPS_FROM_MIDDLE: 'middle of trip' }
+};
+function plusCancel() {
+  plusOpen(T('plusCancel'), function (body) {
+    var l = uiLang === 'en' ? 'en' : 'fi';
+    var n = new Date(), pd = function (x) { return (x < 10 ? '0' : '') + x; };
+    var row = plusEl('div', 'krow'); body.appendChild(row);
+    var inp = plusEl('input'); inp.type = 'date'; inp.value = n.getFullYear() + '-' + pd(n.getMonth() + 1) + '-' + pd(n.getDate());
+    inp.setAttribute('aria-label', T('cxDate')); inp.style.cssText = 'font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit;flex:none';
+    row.appendChild(inp);
+    var b = plusEl('button', 'pchoice', T('cxFetch')); b.type = 'button'; row.appendChild(b);
+    var st = plusEl('div', 'pnote', ''); st.style.margin = '0 0 6px'; body.appendChild(st);
+    var host = plusEl('div', 'plist kl'); body.appendChild(host);
+    var link = plusEl('a', '', T('cxOpen')); link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'display:inline-block;margin-top:8px;font-size:.85rem';
+    body.appendChild(link);
+    var seq = 0;
+    function load() {
+      var d = inp.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { inp.focus(); return; }
+      link.href = 'https://reittiloki.hsl.fi/?date=' + d;
+      var my = ++seq;
+      host.innerHTML = ''; st.textContent = T('cxLoading'); b.disabled = true;
+      fetch(CX_API + '?date=' + d).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+        if (my !== seq) return;
+        var it = j && j.items ? j.items : [];
+        st.textContent = it.length ? T('cxCount').replace('{n}', it.length).replace('{d}', d.split('-').reverse().join('.')) : T('cxNone');
+        if (!it.length) return;
+        var tb = plusEl('table', 'kt'), hd = plusEl('tr');
+        [T('cxLineH'), T('cxDirH'), T('cxTimeH'), T('cxRouteH'), T('cxStatusH')].forEach(function (h) { hd.appendChild(plusEl('th', '', h)); });
+        var th = plusEl('thead'); th.appendChild(hd); tb.appendChild(th);
+        var tbd = plusEl('tbody');
+        it.forEach(function (x) {
+          var tr = plusEl('tr');
+          tr.appendChild(plusEl('td', 'rt', x.line)); tr.appendChild(plusEl('td', '', String(x.direction))); tr.appendChild(plusEl('td', '', x.start));
+          var tdR = plusEl('td', 'wr', x.route); tdR.style.fontWeight = '400'; tr.appendChild(tdR);
+          var kind = CX_KIND[l][x.type] || x.type, eff = CX_EFFECT[l][x.effect] || x.effect;
+          var tdS = plusEl('td', 'wr', kind + (x.effect && x.effect !== 'CANCEL_ENTIRE_DEPARTURE' ? ', ' + eff : '')); tdS.style.fontWeight = '400'; tr.appendChild(tdS);
+          tbd.appendChild(tr);
+        });
+        tb.appendChild(tbd); host.appendChild(tb);
+      }).catch(function () { if (my === seq) st.textContent = T('cxError'); }).then(function () { if (my === seq) b.disabled = false; });
+    }
+    b.addEventListener('click', load); inp.addEventListener('change', load);
+    link.href = 'https://reittiloki.hsl.fi/?date=' + inp.value;
+    load();
+  });
+}
 function plusKkn() {
   plusOpen(T('kknTitle'), function (body) {
     var D = KKN_DATA;
@@ -5597,7 +5655,7 @@ function plusKkn() {
 }
 function plusChooser() {
   plusOpen(T('plusMore'), function (body) {
-    [['plusFares', plusFares], ['plusKkn', plusKkn], ['plusDisab', plusDisab]].forEach(function (x) {
+    [['plusFares', plusFares], ['plusKkn', plusKkn], ['plusDisab', plusDisab], ['plusCancel', plusCancel]].forEach(function (x) {
       var b = plusEl('button', 'pchoice', T(x[0])); b.type = 'button';
       b.addEventListener('click', x[1]);
       body.appendChild(b);
@@ -5631,6 +5689,15 @@ $('appTitle').addEventListener('click', function () {
   flagTaps.push(t);
   if (!$('plusOverlay').hidden) { flagTaps = []; return; } /* ikkuna jo auki: lisänapautukset eivät tee mitään */
   if (flagTaps.length >= 5) { flagTaps = []; plusChooser(); }
+});
+/* v1.84.7-web: Suomen lipun 5 napautusta peräkkäin (väli enintään 700 ms) avaa "Peruutetut vuorot" -ikkunan (kielivalinta toimii normaalisti) */
+var fiTaps = [];
+$('flagFi').addEventListener('click', function () {
+  var t = Date.now();
+  if (fiTaps.length && t - fiTaps[fiTaps.length - 1] > 700) fiTaps = [];
+  fiTaps.push(t);
+  if (!$('plusOverlay').hidden) { fiTaps = []; return; }
+  if (fiTaps.length >= 5) { fiTaps = []; plusCancel(); }
 });
 /* v1.80.3-web: ohjelman versionumero: 5 napautusta peräkkäin (väli enintään 700 ms) avaa tiedostovalinnan; valitun työvuoro-PDF:n (esim. IVU.pad.pdf)
    päivät näytetään "Seuraavat vuorot" -ikkunassa ilman IVU-hakua (sama näkymä kuin IVU-haulla) */
