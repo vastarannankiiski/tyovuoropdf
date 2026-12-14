@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.85.5-web';
+var APP_VERSION = '1.85.6-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -4797,12 +4797,12 @@ var nextClk = null;
 /* v1.81.0-web: KOKEILU: auton "linjalla"-tila HSL:n avoimesta HFP-paikannussyötteestä (MQTT 3.1.1 WebSocketin yli, ei kirjastoa). Tilaus: /hfp/v2/journey/ongoing/vp/bus/<liikennöitsijä>/<auto 5 numeroa>/#.
    Sanomia tulee vain, kun auto on kirjautuneena linja-ajolle (ei esim. halli-/siirtoajolla); mikään muu toiminto ei riipu tästä. Yhteys suljetaan, kun ikkuna suljetaan. */
 var HFP_URL = 'wss://mqtt.hsl.fi:443/', HFP_OPER = '0018';
-var hfp = { ws: null, veh: '', car: '', state: '', last: 0, since: 0, desi: '', stop: '', dl: null, buf: new Uint8Array(0), ping: 0, gen: 0 };
+var hfp = { ws: null, veh: '', car: '', state: '', last: 0, since: 0, desi: '', dir: '', stop: '', dl: null, buf: new Uint8Array(0), ping: 0, gen: 0 };
 function hfpSet(state) {
   hfp.state = state;
   var e = $('hfpBadge'); if (!e) return;
   var txt = '', on = false;
-  if (state === 'on') { txt = '\u25CF ' + T('hfpOn') + (hfp.desi ? ' ' + hfp.desi : ''); on = true; }
+  if (state === 'on') { txt = '\u25CF ' + T('hfpOn') + (hfp.desi ? ' ' + hfp.desi + (hfp.dir ? ' (' + hfp.dir + ')' : '') : ''); on = true; } /* v1.85.6-web: linjanumeron perässä suluissa suunta (1 tai 2) */
   else if (state === 'off') txt = '\u25CB ' + T('hfpOff');
   else if (state === 'err') txt = T('hfpErr');
   else if (state === 'wait') txt = '\u2026';
@@ -4875,7 +4875,7 @@ function hfpStart(car) {
   hfp.car = veh; /* v1.83.1-web: muistetaan auto uudelleenyhdistämistä varten */
   if (hfp.veh === veh && hfp.ws) { hfpSet(hfp.state); return; } /* sama auto: yhteys jatkuu */
   hfpStop();
-  hfp.veh = veh; hfp.since = Date.now(); hfp.last = 0; hfp.desi = ''; hfp.stop = ''; hfp.dl = null; hfp.buf = new Uint8Array(0);
+  hfp.veh = veh; hfp.since = Date.now(); hfp.last = 0; hfp.desi = ''; hfp.dir = ''; hfp.stop = ''; hfp.dl = null; hfp.buf = new Uint8Array(0);
   var gen = hfp.gen, ws;
   hfpSet('wait');
   try { ws = new WebSocket(HFP_URL, 'mqtt'); } catch (e) { hfpSet('err'); return; }
@@ -4905,6 +4905,7 @@ function hfpStart(car) {
           var vp = JSON.parse(new TextDecoder().decode(body.subarray(off))).VP;
           hfp.desi = vp && vp.desi ? String(vp.desi) : hfp.desi;
           hfp.dl = vp && typeof vp.dl === 'number' ? vp.dl : null; /* v1.84.0-web */
+          var dn = topic.split('/')[10]; hfp.dir = /^[12]$/.test(dn || '') ? dn : (vp && /^[12]$/.test(String(vp.dir)) ? String(vp.dir) : hfp.dir); /* v1.85.6-web: suunta 1/2 (topic: .../<reitti>/<suunta>/...) */
           var ns = topic.split('/')[13]; /* /hfp/v2/journey/ongoing/vp/bus/<oper>/<auto>/<reitti>/<suunta>/<määränpää>/<lähtöaika>/<next_stop>/... */
           hfp.stop = /^\d{5,8}$/.test(ns || '') ? ns : '';
           if (hfp.stop) hfpLookup(hfp.stop);
