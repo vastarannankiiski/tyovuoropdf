@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.85.7-web';
+var APP_VERSION = '1.85.8-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -4918,8 +4918,8 @@ function hfpStart(car) {
   ws.onclose = function () { if (gen === hfp.gen) { if (hfp.ping) { clearInterval(hfp.ping); hfp.ping = 0; } hfp.ws = null; if (hfp.state !== 'on' && hfp.state !== 'off') hfpSet('err'); else hfpSet('off'); } };
 }
 /* v1.81.1-web: auton numeron napautus: jos HFP-syötteessä ei ole auton sijaintia (tila "Ei HFP-signaalia"), bussitutkaa ei avata vaan ikkuna kertoo, että auto ei ole linjalla tai sen paikannus ei toimi; ikkuna suljetaan Sulje-painikkeella */
-/* v1.85.7-web: "Auton nro" -tekstin tai auton numeron napautus avaa ikkunan, jossa auton kyseisen päivän aiemmat ja meneillään olevat lähdöt (sama näkymä kuin Peruutetut vuorot -ikkunassa auton numeroa napautettaessa);
-   Ctrl/Shift/keskinappi avaa edelleen bussitutkan kartan. Päivä on HSL:n liikennepäivä: klo 00–04 edellinen päivä. */
+/* v1.85.8-web: "Auton nro" -tekstin napautus avaa ikkunan, jossa auton kyseisen päivän aiemmat ja meneillään olevat lähdöt (sama näkymä kuin Peruutetut vuorot -ikkunassa auton numeroa napautettaessa).
+   Päivä on HSL:n liikennepäivä: klo 00–04 edellinen päivä. Itse auton numeron napautus avaa auton bussitutkan kartalla (kuten ennen). */
 function nextCarDay(sp) {
   var cn = sp && sp.querySelector ? sp.querySelector('a.carlk') : null, mm = /\d{1,5}/.exec(cn ? cn.textContent : '');
   if (!mm) return;
@@ -4928,11 +4928,15 @@ function nextCarDay(sp) {
   var x = { vehicle: String(+mm[0]), operator: 18, nextDay: late };
   plusOpen(T('cxCarWin'), function (body) { cxVehFill(body, d, x, null, true); });
 }
+/* v1.81.1-web: auton numeron napautus: jos HFP-syötteessä ei ole auton sijaintia (tila "Ei HFP-signaalia"), bussitutkaa ei avata vaan ikkuna kertoo, että auto ei ole linjalla tai sen paikannus ei toimi; ikkuna suljetaan Sulje-painikkeella */
 $('nextHead2').addEventListener('click', function (e) {
-  var a = e.target && e.target.closest ? e.target.closest('a.carlk, .carlb') : null;
-  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  var lbl = e.target && e.target.closest ? e.target.closest('.carlb') : null;
+  if (lbl) { e.preventDefault(); nextCarDay(lbl.closest('#nextHead2 > span')); return; }
+  var a = e.target && e.target.closest ? e.target.closest('a.carlk') : null;
+  if (!a || hfp.state !== 'off') return;
   e.preventDefault();
-  nextCarDay(a.closest('#nextHead2 > span'));
+  var car = a.textContent.trim();
+  plusOpen(T('hfpNoTitle'), function (body) { body.appendChild(plusEl('p', '', T('hfpNoMsg', { c: car }))); });
 });
 $('nextHead2').addEventListener('keydown', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('.carlb') : null;
