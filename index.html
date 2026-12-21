@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.86.1-web';
+var APP_VERSION = '1.86.2-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -5179,7 +5179,7 @@ function nextProcess(m) {
       /* v1.71.104-web: kierto/auto-rivi siirretään ajoa (halli-, siirto- tai linja-ajo) juuri edeltävien vaihtoautosiirtymien (ei omaa kiertoa) edelle */
       /* v1.78.6-web: jos kierrosten välinen tauko on tämän ajon edellä, uusi kierto/auto näytetään vasta tauon jälkeen (ei taukoa edeltävien vaihtoautosiirtymien kohdalla) */
       var tgt = rows, tj = hasTb ? -1 : k - 1;
-      while (tj >= 0 && itemRows[tj] && /^Vaihtoautosiirtym/i.test(res.list[tj].ev.evType || '') && !(res.list[tj].ev.kierto || '')) { tgt = itemRows[tj]; tj--; }
+      while (tj >= 0 && itemRows[tj] && /^Vaihtoautosiirtym/i.test(res.list[tj].ev.evType || '') && !(res.list[tj].ev.kierto || '')) { tgt = itemRows[tj]; if (res.list[tj].tk) break; tj--; } /* v1.86.2-web: pysähdy tauon jälkeiseen siirtymään, ettei erotinrivi tule ennen taukoa */
       tgt.unshift([T('nextCirc'), [[nk || lastKierto || unk, 0], [' · ' + T('nextCar') + ' ', 1], [nc || lastCar || unk, 0]]]);
       tgt.head = true; /* v1.71.78-web: ohut vaakaviiva kierto/auto-rivin alle */
       tgt.hk = nk || lastKierto || ''; tgt.hc = nc || lastCar || ''; /* v1.71.94-web: rivi poistuu, kun otsikko näyttää samat kierto/auto */
