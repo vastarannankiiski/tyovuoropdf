@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.86.0-web';
+var APP_VERSION = '1.86.1-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -4694,7 +4694,7 @@ function nextShiftFind(m) {
     if (trnS && !drv) { evs.ws = trnS; evs.we = trnE; }
     if (evs.length) days.push(evs);
   });
-  var list = [], running = false, kierto = '', car = '', di, ei, evs, found = false, wsOut = 0, weOut = 0, curRide = null, kmOk = false, curBrk = '';
+  var list = [], running = false, kierto = '', car = '', prevK = '', prevC = '', firstBrk = false, di, ei, evs, found = false, wsOut = 0, weOut = 0, curRide = null, kmOk = false, curBrk = '';
   for (di = 0; di < days.length && !found; di++) {
     evs = days[di];
     for (ei = 0; ei < evs.length; ei++) {
@@ -4703,6 +4703,14 @@ function nextShiftFind(m) {
     /* v1.71.94-web: päivä pysyy näkyvissä, kunnes Työ loppuu -ajasta on 5 min (v1.73.7-web, aiemmin 15), vaikka ajoja ei enää olisi */
     if (ei >= evs.length && !(evs.we && evs.we + 300000 > now)) continue;
     found = true; kmOk = !!evs.kmOk;
+    firstBrk = false; /* tauko juuri ennen ensimmäistä listattua ajoa, vielä käynnissä tai tulossa */
+    for (var fq = ei - 1; fq >= 0 && !NEXT_TYPES.test(evs[fq].ev.evType || ''); fq--) if (NEXT_PAUSE(evs[fq].ev.evType || '') && evs[fq].end > now) firstBrk = true;
+    prevK = ''; prevC = ''; /* v1.86.1-web: edellinen kierto/auto (listalta jo poistuneista ajoista), tauon aikaista otsikkoa varten */
+    for (var pq = ei - 1; pq >= 0 && (prevK === '' || prevC === ''); pq--) {
+      if (!NEXT_TYPES.test(evs[pq].ev.evType || '')) continue;
+      if (prevK === '' && evs[pq].ev.kierto) prevK = evs[pq].ev.kierto;
+      if (prevC === '' && evs[pq].ev.kulkuneuvo) prevC = evs[pq].ev.kulkuneuvo;
+    }
     for (var cq = ei - 1; cq >= 0; cq--) if (NEXT_TYPES.test(evs[cq].ev.evType || '') && !/^(Matkustus|Koulutus|Vaihtoautosiirtym)/.test(evs[cq].ev.evType || '') && evs[cq].end > now) { curRide = evs[cq]; break; } /* v1.78.7-web: kesken oleva, jo listalta poistunut ajo (km-laskuria varten) */
     if (curRide) { for (var cb = ei - 1; cb >= 0 && evs[cb] !== curRide; cb--) if (NEXT_PAUSE(evs[cb].ev.evType || '')) { curBrk = evs[cb].ev.fromLoc || evs[cb].ev.toLoc || ''; break; } } /* v1.82.0-web: tauko kesken olevan ajon ja ensimmäisen listatun ajon välillä (km-ryhmien erotus) */
     wsOut = evs.ws && evs.ws + 120000 > now ? evs.ws : 0;
@@ -4732,7 +4740,7 @@ function nextShiftFind(m) {
       if (car === '' && evs[bq].ev.kulkuneuvo) car = evs[bq].ev.kulkuneuvo;
     }
   }
-  return { list: list, kierto: kierto, car: car, running: running, authFail: authFail, ws: wsOut, we: weOut, cur: curRide, kmOk: kmOk, curBrk: curBrk };
+  return { list: list, kierto: kierto, car: car, running: running, authFail: authFail, ws: wsOut, we: weOut, cur: curRide, kmOk: kmOk, curBrk: curBrk, prevK: prevK, prevC: prevC, firstBrk: firstBrk };
 }
 /* v1.72.1-web: auton numeron (3-4 numeroa) linkki bussitutkaan; ei numeroa -> ei linkkiä */
 function nextCarHref(b) {
@@ -4760,13 +4768,15 @@ function nextClockTick() {
     for (var mj = 0; mj < nextModel.length; mj++) if (nextModel[mj].e > t) { ci = mj; break; }
     var cur = ci < 0 ? nextModel[nextModel.length - 1] : nextModel[ci];
     var hb = $('nextHead2').querySelectorAll('b');
+    var cK = cur.k, cC = cur.c; /* v1.86.1-web: ennen tauon jälkeisen Vaihtoautosiirtymän/Halliajon alkua näytetään edellinen kierto/auto */
+    if (cur.hu && t < cur.hu) { if (cur.hk) cK = cur.hk; if (cur.hc) cC = cur.hc; }
     if (hb.length >= 2) {
-      if (cur.k && hb[0].textContent !== cur.k) hb[0].textContent = cur.k;
-      if (cur.c && hb[1].textContent !== cur.c) { hb[1].textContent = cur.c; nextCarHref(hb[1]); hfpStart(cur.c); }
+      if (cK && hb[0].textContent !== cK) hb[0].textContent = cK;
+      if (cC && hb[1].textContent !== cC) { hb[1].textContent = cC; nextCarHref(hb[1]); hfpStart(cC); }
     }
     var hr = body.querySelectorAll('.nblk[data-hk]');
     for (var hi = 0; hi < hr.length; hi++) {
-      if (hr[hi].getAttribute('data-hk') !== cur.k || hr[hi].getAttribute('data-hc') !== cur.c) continue;
+      if (hr[hi].getAttribute('data-hk') !== cK || hr[hi].getAttribute('data-hc') !== cC) continue;
       var nkh = hr[hi].querySelector('.nkh');
       if (nkh) { var nsp = nkh.nextSibling; if (nsp && nsp.classList && nsp.classList.contains('nsep')) nsp.parentNode.removeChild(nsp); nkh.parentNode.removeChild(nkh); }
     }
@@ -5096,6 +5106,19 @@ function nextProcess(m) {
     if (effK[ei2]) pk2 = effK[ei2]; else effK[ei2] = pk2;
     if (effC[ei2]) pc2 = effC[ei2]; else effC[ei2] = pc2;
   }
+  /* v1.86.1-web: tauon jälkeinen uusi kierto/auto näytetään otsikossa vasta tauon jälkeisen Vaihtoautosiirtymän / Halliajon kohdalla:
+     ilman omaa kiertoa/autoa olevat ajot (esim. taukoa edeltävä Vaihtoautosiirtymä) ja itse tauko pitävät edellisen kierron/auton; holdK/holdC = arvo, joka näytetään siihen asti, kun tämä ajo alkaa */
+  var holdK = [], holdC = [];
+  for (ei2 = 0; ei2 < res.list.length; ei2++) {
+    var hit = res.list[ei2];
+    if (!(hit.tk || (ei2 === 0 && res.firstBrk)) || !/^(Halliajo|Vaihtoautosiirtym)/.test(hit.ev.evType || '')) continue;
+    var pvK = res.prevK || '', pvC = res.prevC || '', jj;
+    for (jj = ei2 - 1; jj >= 0; jj--) if (res.list[jj].ev.kierto) { pvK = res.list[jj].ev.kierto; break; }
+    for (jj = ei2 - 1; jj >= 0; jj--) if (res.list[jj].ev.kulkuneuvo) { pvC = res.list[jj].ev.kulkuneuvo; break; }
+    for (jj = ei2 - 1; jj >= 0 && !res.list[jj].ev.kierto; jj--) if (pvK) effK[jj] = pvK;
+    for (jj = ei2 - 1; jj >= 0 && !res.list[jj].ev.kulkuneuvo; jj--) if (pvC) effC[jj] = pvC;
+    holdK[ei2] = pvK; holdC[ei2] = pvC;
+  }
   /* v1.71.94-web: Työ alkaa / Työ loppuu -tapahtumat; model = kaikki tapahtumat otsikon kierto/auto-päivitystä varten */
   /* v1.80.2-web: Työ alkaa lisätään aikajärjestyksessä muiden tapahtumien joukkoon (matkustus voi alkaa ennen työn alkua) */
   var wsRows = null, wsK = lastKierto, wsC = lastCar;
@@ -5177,7 +5200,7 @@ function nextProcess(m) {
     }
     if (kmRide) rows.km = tvlKmDist(ev); /* v1.80.2-web: km vain KKN/LAP-vuoroille; v1.80.5-web: ei vaihtoautosiirtymiä (henkilöauto, ei sähköbussin ajoakkua) */
     rows.fin = it.end; /* v1.78.7-web */
-    model.push({ s: it.abs, e: it.end, k: effK[k] || lastKierto, c: effC[k] || lastCar, km: rows.km, sg: kmRide ? segN : undefined, lt: ev.evType || '', ll: stripLine6(ev.linja || ''), lf: ev.fromLoc || '', lto: ev.toLoc || '' });
+    model.push({ s: it.abs, e: it.end, k: effK[k] || lastKierto, c: effC[k] || lastCar, hu: holdK[k] !== undefined ? it.abs : 0, hk: holdK[k] || '', hc: holdC[k] || '', km: rows.km, sg: kmRide ? segN : undefined, lt: ev.evType || '', ll: stripLine6(ev.linja || ''), lf: ev.fromLoc || '', lto: ev.toLoc || '' });
     rows.start = it.abs;
     if (it.brk) rows.brk = true;
     itemRows[k] = rows;
