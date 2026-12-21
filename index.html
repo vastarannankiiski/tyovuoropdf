@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.85.8-web';
+var APP_VERSION = '1.85.9-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -649,7 +649,7 @@ var GROUP2_LABELS = [
   'Lauantailisä 1 HSL', 'Lauantailisä 2 HSL', 'Sunnuntailisä', 'Iltalisä HSL',
   'Yölisä HSL', 'Vapaapäivätyölisä HSL', 'Työaika', 'Taukoaika',
   /* englanninkieliset vientiotsikot, kanoninen avain GROUP2_EN_TO_FI:ssä */
-  'Work time', 'Paid time', 'Break time',
+  'Work time', 'Paid time', 'Break time', 'Unpaid break time', /* v1.85.9-web: englanninkielinen Palkaton taukoaika */
   'SID/Matkustus HSL', /* v1.80.0-web: Sidonnaisuus/Matkustus HSL (luetaan, ei näytetä) */
   'SID työksi', /* v1.84.5-web: IVU:n uusi kenttä (sidonnaisuusaika työksi, esim. "Tauko (sidonnaisuusaika)" 00:31); luetaan, ei näytetä */
   'Työtunnit'
@@ -658,7 +658,8 @@ var GROUP2_EN_TO_FI = {
   'Työtunnit': 'Työaika',
   'Work time': 'Työaika',
   'Paid time': 'Laskennallinen työaika',
-  'Break time': 'Taukoaika'
+  'Break time': 'Taukoaika',
+  'Unpaid break time': 'Palkaton taukoaika'
 };
 var EN_WEEKDAYS = { Mo: 'ma', Tu: 'ti', We: 'ke', Th: 'to', Fr: 'pe', Sa: 'la', Su: 'su' };
 
@@ -952,7 +953,7 @@ var DAYBOX_LABELS = GROUP2_LABELS.concat(['Päivämäärä', 'Alkaminen', 'Pää
   'Date', 'Start', 'End', 'Depot', 'Work hours', 'Working hours']);
 var DAYBOX_CANON = {
   'Työtunnit': 'Työaika', 'Work hours': 'Työaika', 'Working hours': 'Työaika',
-  'Work time': 'Työaika', 'Paid time': 'Laskennallinen työaika', 'Break time': 'Taukoaika',
+  'Work time': 'Työaika', 'Paid time': 'Laskennallinen työaika', 'Break time': 'Taukoaika', 'Unpaid break time': 'Palkaton taukoaika',
   'Start': 'Alkaminen', 'End': 'Päättyminen', 'Date': 'Päivämäärä', 'Depot': 'Miehistöpaikka'
 };
 /* Palauttaa kanonisten otsikoiden taulukon jos KOKO rivi koostuu pelkistä
