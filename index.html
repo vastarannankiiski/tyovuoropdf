@@ -469,7 +469,7 @@ html:has(#nextOverlay:not([hidden])), html:has(#nextOverlay:not([hidden])) body,
 (function (root) {
 'use strict';
 
-var APP_VERSION = '1.86.3-web';
+var APP_VERSION = '1.86.4-web';
 
 /* ---------- Viestit (virheet ja loki), suomi / englanti ---------- */
 var MSGS = {
@@ -652,6 +652,7 @@ var GROUP2_LABELS = [
   'Work time', 'Paid time', 'Break time', 'Unpaid break time', /* v1.85.9-web: englanninkielinen Palkaton taukoaika */
   'SID/Matkustus HSL', /* v1.80.0-web: Sidonnaisuus/Matkustus HSL (luetaan, ei näytetä) */
   'SID työksi', /* v1.84.5-web: IVU:n uusi kenttä (sidonnaisuusaika työksi, esim. "Tauko (sidonnaisuusaika)" 00:31); luetaan, ei näytetä */
+  'Sidonnaisuus', /* v1.86.4-web: suomenkielinen vientiotsikko (Työaika / Palkaton taukoaika / Sidonnaisuus); luetaan, ei näytetä */
   'Työtunnit'
 ];
 var GROUP2_EN_TO_FI = {
@@ -1217,7 +1218,7 @@ function computePremiums(dateStr, minStart, maxEnd, evs) {
     if (isXmas) { r.xmas++; if (wd === 0) r.sun++; }
     else if (isPyha) r.pyha++;
     else if (wd === 0) r.sun++;
-    else if (wd === 6) {
+    else if (wd === 6 && !sb[j]) { /* v1.86.4-web: lauantailisät eivät kerry sidonnaisuusajalta (IVU: la 19.12.2026 Lauantailisä 2 = 05:23) */
       if (clk >= 360 && clk < 1080) r.sat1++;
       else if (clk >= 1080) r.sat2++;
     }
